@@ -89,3 +89,62 @@ Destination filename [startup-config]?
 Building configuration...
 [OK]
 ```
+
+Шаг 3. Настройте базовые параметры каждого коммутатора.
+
+```
+Switch>en
+Switch#conf t
+Switch(config)#hostname S1
+S1(config)#no ip domain-lookup 
+S1(config)#enable secret class
+S1(config)#line con 0
+S1(config-line)#password cisco
+S1(config-line)#login
+S1(config-line)#line vty 0 4
+S1(config-line)#password cisco
+S1(config-line)#login
+S1(config-line)#exit
+S1(config)#service password-encryption 
+S1(config)#banner motd #Authorized Access Only!#
+S1(config)#int ra f0/2-4, f0/7-24, g0/1-2
+S1(config-if-range)#sh
+S1(config-if-range)#int vlan 1
+S1(config-if)#ip address 192.168.1.11 255.255.255.0
+S1(config-if)#no sh
+S1(config)#exit
+S1#copy run sta
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
+```
+
+```
+Switch>en
+Switch#conf t
+Switch(config)#hostname S2
+S2(config)#no ip domain-lookup 
+S2(config)#enable secret class
+S2(config)#line con 0
+S2(config-line)#password cisco
+S2(config-line)#login
+S2(config-line)#line vty 0 4
+S2(config-line)#password cisco
+S2(config-line)#login
+S2(config-line)#exit
+S2(config)#service password-encryption 
+S2(config)#banner motd #Authorized Access Only!#
+S2(config)#int ra f0/2-17, f0/19-24, g0/1-2
+S2(config-if-range)#sh
+S2(config-if-range)#int vlan 1
+S2(config-if)#ip address 192.168.1.12 255.255.255.0
+S2(config-if)#no sh
+S2(config)#exit
+S2#copy run sta
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
+```
+
+### Часть 2. Настройка и проверка NAT для IPv4.
+
