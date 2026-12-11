@@ -212,6 +212,127 @@ Duplex: full
 
 f.	Отключить CDP глобально на всех устройствах.
 
+В режиме глобальной конфигурации выполним команду "no cdp run" на каждом устройстве. 
+
+### Часть 3. Обнаружение сетевых ресурсов с помощью протокола LLDP.
+
+a.	Введите соответствующую команду lldp, чтобы включить LLDP на всех устройствах в топологии.
+
+Введем команду "lldp run" в режиме глобальной конфигурации на каждом устройстве.
+
+b.	На S1 выполните соответствующую команду lldp, чтобы предоставить подробную информацию о S2. 
+
+```
+S1#sh lldp neighbors detail 
+------------------------------------------------
+Chassis id: 0010.1101.1701
+Port id: Fa0/1
+Port Description: FastEthernet0/1
+System Name: S2
+System Description:
+Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 15.0(2)SE4, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2013 by Cisco Systems, Inc.
+Compiled Wed 26-Jun-13 02:49 by mnguyen
+Time remaining: 90 seconds
+System Capabilities: B
+Enabled Capabilities: B
+Management Addresses - not advertised
+Auto Negotiation - supported, enabled
+Physical media capabilities:
+    100baseT(FD)
+    100baseT(HD)
+    1000baseT(HD)
+Media Attachment Unit type: 10
+Vlan ID: 1
+------------------------------------------------
+Chassis id: 00D0.BC3D.B502
+Port id: Gig0/0/1
+Port Description: GigabitEthernet0/0/1
+System Name: R1
+System Description:
+Cisco IOS XE Software, Version 03.13.04.S - Extended Support Release
+Cisco IOS Software, ISR Software (X86_64_LINUX_IOSD-UNIVERSALK9-M), Version 15.5(3)S5, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2017 by Cisco Systems, Inc.
+Compiled Mon 05-Oct-15 11:24 by mcpre
+Time remaining: 90 seconds
+System Capabilities: R
+Enabled Capabilities: R
+Management Addresses - not advertised
+Auto Negotiation - supported, enabled
+Physical media capabilities:
+    100baseT(FD)
+Media Attachment Unit type: 10
+Vlan ID: 1
+
+Total entries displayed: 2
+```
+
+Что такое chassis ID  для коммутатора S2? - Это MAC-адрес порта, через которые соединены соседние сетевые устройства.
+
+c.	Соединитесь через консоль на всех устройствах и используйте команды LLDP, необходимые для отображения топологии физической сети только из выходных данных команды show.
+
+```
+R1#sh lldp neighbors detail 
+------------------------------------------------
+Chassis id: 00E0.F7DC.9205
+Port id: Fa0/5
+Port Description: FastEthernet0/5
+System Name: S1
+System Description:
+Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 15.0(2)SE4, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2013 by Cisco Systems, Inc.
+Compiled Wed 26-Jun-13 02:49 by mnguyen
+Time remaining: 90 seconds
+System Capabilities: B
+Enabled Capabilities: B
+Management Addresses - not advertised
+Auto Negotiation - supported, enabled
+Physical media capabilities:
+    100baseT(FD)
+    100baseT(HD)
+    1000baseT(HD)
+Media Attachment Unit type: 10
+Vlan ID: 1
+
+Total entries displayed: 1
+```
+
+```
+S2#sh lldp neighbors detail 
+------------------------------------------------
+Chassis id: 00E0.F7DC.9201
+Port id: Fa0/1
+Port Description: FastEthernet0/1
+System Name: S1
+System Description:
+Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 15.0(2)SE4, RELEASE SOFTWARE (fc1)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2013 by Cisco Systems, Inc.
+Compiled Wed 26-Jun-13 02:49 by mnguyen
+Time remaining: 90 seconds
+System Capabilities: B
+Enabled Capabilities: B
+Management Addresses - not advertised
+Auto Negotiation - supported, enabled
+Physical media capabilities:
+    100baseT(FD)
+    100baseT(HD)
+    1000baseT(HD)
+Media Attachment Unit type: 10
+Vlan ID: 1
+
+Total entries displayed: 1
+```
+
+### Часть 4. Настройка и проверка NTP.
+
+Шаг 1. Выведите на экран текущее время.
+
+
+
 
 
 
