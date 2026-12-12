@@ -177,6 +177,7 @@ S2#en
 S2#conf t
 S2(config)#int vlan 1
 S2(config-if)#ip address 10.22.0.3 255.255.255.0
+S2(config-if)#no sh
 S2(config-if)#exit
 S2(config)#ip default-gateway 10.22.0.1
 S2(config)#exit
@@ -335,7 +336,68 @@ Total entries displayed: 1
 |  ------------  |  ------------|  --------------   | -------------------|
 |  02.03.1993    |  1:54:38     |  UTC              |   по умолчанию     |
 
+Шаг 2. Установите время.
 
+```
+R1#clock set 13:00:00 12 dec 2026
+```
 
+Шаг 3. Настройте главный сервер NTP.
 
+```
+R1#conf t
+R1(config)#ntp master 4
+R1(config)#exi
+```
 
+Шаг 4. Настройте клиент NTP.
+
+a.	Выполните соответствующую команду на S1 и S2, чтобы просмотреть настроенное время. Запишите текущее время,  в следующей таблице.
+
+S1 
+
+|   Дата         |   Время      |   Часовой пояс    |
+|  ------------  |  ------------|  --------------   |
+|  02.03.1993    |  2:16:24     |  UTC              |
+
+S2
+
+|   Дата         |   Время      |   Часовой пояс    |
+|  ------------  |  ------------|  --------------   |
+|  02.03.1993    |  2:16:24     |  UTC              |
+
+b.	Настройте S1 и S2 в качестве клиентов NTP. Используйте соответствующие команды NTP для получения времени от интерфейса G0/0/1 R1, а также для периодического обновления календаря или аппаратных часов коммутатора.
+
+```
+S1(config)#ntp server 10.22.0.1
+```
+
+```
+S2(config)#ntp server 10.22.0.1
+```
+
+Команда "ntp update-calendar" в CPT не поддерживается.
+
+Шаг 5. Проверьте настройку NTP.
+
+```
+S1#sh clock det
+13:49:45.701 UTC Sat Dec 12 2026
+Time source is NTP
+S1#sh ntp associations 
+
+address         ref clock       st   when     poll    reach  delay          offset            disp
+*~10.22.0.1     127.127.1.1     4    15       16      377    0.00           0.00              0.12
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+```
+
+```
+S2#sh clock de
+13:50:4.475 UTC Sat Dec 12 2026
+Time source is NTP
+S2#sh ntp associations 
+
+address         ref clock       st   when     poll    reach  delay          offset            disp
+*~10.22.0.1     127.127.1.1     4    3        16      177    0.00           0.00              0.12
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+```
